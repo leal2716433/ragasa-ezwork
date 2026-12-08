@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proceso Operativo EZ Work · Ragasa Industrias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080E; --bg-2:#0A1018; --panel:#0E1622; --panel-2:#131E2C;
+  --line:#1E2C3E; --line-2:#2A3C52;
+  --txt:#E9EFF7; --txt-2:#93A3B8; --txt-3:#5F7187;
+  --cian:#2BD9F5; --azul:#1A7DF5;
+  --naranja:#F97316; --azul-rey:#1D4ED8; --verde:#22C55E; --amarillo:#FACC15; --rojo:#EF4444;
+  --r:14px; --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif; font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 500px at 15% -5%, rgba(26,125,245,.16), transparent 60%),
+    radial-gradient(800px 500px at 88% 8%, rgba(43,217,245,.10), transparent 60%);
+}
+h1,h2,h3,.ff{font-family:'Space Grotesk',sans-serif; line-height:1.15; letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace; font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px; position:relative; z-index:1}
+
+/* ---------- HEADER ---------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  background:rgba(5,8,14,.82); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hd{max-width:var(--maxw); margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:18px}
+.hd img{height:30px; width:auto; display:block; flex:none}
+.hd-sep{width:1px; height:26px; background:var(--line-2); flex:none}
+.hd-t{flex:1; min-width:0}
+.hd-t b{display:block; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hd-t span{display:block; font-size:11.5px; color:var(--txt-2); letter-spacing:.06em; text-transform:uppercase}
+.hd-step{flex:none; text-align:right}
+.hd-step .n{font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:700; color:var(--cian)}
+.hd-step .l{font-size:10px; color:var(--txt-2); letter-spacing:.14em; text-transform:uppercase}
+.prog{position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:transparent}
+.prog i{display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--azul),var(--cian))}
+
+/* ---------- HERO ---------- */
+.hero{padding:132px 0 56px; text-align:left}
+.kick{display:inline-flex; align-items:center; gap:9px; font-size:11px; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--cian); border:1px solid rgba(43,217,245,.3);
+  background:rgba(43,217,245,.06); padding:7px 14px; border-radius:999px; margin-bottom:22px}
+.kick i{width:6px; height:6px; border-radius:50%; background:var(--cian); display:block}
+.hero h1{font-size:clamp(34px,6.2vw,62px); font-weight:700; max-width:16ch}
+.hero h1 em{font-style:normal; background:linear-gradient(100deg,var(--cian),var(--azul));
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p{margin-top:20px; max-width:62ch; color:var(--txt-2); font-size:clamp(15px,2vw,18px)}
+.hero-sc{margin-top:38px; display:flex; align-items:center; gap:11px; color:var(--txt-2); font-size:12.5px;
+  letter-spacing:.1em; text-transform:uppercase}
+.hero-sc svg{display:block}
+
+/* ---------- ETAPA ---------- */
+.etapa{padding:46px 0; border-top:1px solid var(--line)}
+.etapa:first-child{border-top:none}
+.e-head{display:flex; align-items:flex-start; gap:18px; margin-bottom:26px}
+.e-num{flex:none; width:52px; height:52px; border-radius:12px; display:grid; place-items:center;
+  font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; color:var(--cian);
+  background:rgba(43,217,245,.07); border:1px solid rgba(43,217,245,.26)}
+.e-ttl{flex:1; min-width:0}
+.e-chip{display:inline-block; font-size:10.5px; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--txt-2); border:1px solid var(--line-2); border-radius:999px; padding:4px 11px; margin-bottom:11px}
+.e-ttl h2{font-size:clamp(25px,4.3vw,40px); font-weight:700}
+.e-price{display:inline-block; margin-left:8px; font-family:'JetBrains Mono',monospace;
+  font-size:11.5px; letter-spacing:.03em; color:var(--cian); vertical-align:middle;
+  border:1px solid rgba(43,217,245,.34); background:rgba(43,217,245,.07);
+  border-radius:999px; padding:4px 12px}
+.e-price b{font-weight:700}
+.e-price i{font-style:normal; color:var(--txt-2)}
+.e-ttl .sub{margin-top:9px; color:var(--txt-2); font-size:clamp(14.5px,2vw,17px); max-width:56ch}
+
+.e-grid{display:grid; grid-template-columns:1.25fr .95fr; gap:22px; align-items:start}
+@media(max-width:860px){.e-grid{grid-template-columns:1fr}}
+
+.scene{position:relative; background:linear-gradient(170deg,var(--panel),var(--bg-2));
+  border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-height:290px}
+.scene svg{display:block; width:100%; height:auto}
+.scene .tag{position:absolute; top:13px; left:14px; font-size:10px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--txt-2); background:rgba(5,8,14,.72);
+  border:1px solid var(--line); border-radius:7px; padding:5px 10px}
+.scene .floorline{position:absolute; left:0; right:0; bottom:0; height:2px;
+  background:linear-gradient(90deg,transparent,rgba(250,204,21,.4),transparent)}
+
+.side{display:flex; flex-direction:column; gap:14px}
+.btn-det{width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--panel); border:1px solid var(--line-2); color:var(--txt); cursor:pointer;
+  border-radius:12px; padding:15px 17px; font-family:'Space Grotesk',sans-serif; font-size:14.5px;
+  font-weight:600; text-align:left; transition:border-color .2s, background .2s}
+.btn-det:hover{border-color:var(--cian); background:var(--panel-2)}
+.btn-det:focus-visible{outline:2px solid var(--cian); outline-offset:2px}
+.btn-det .ic{flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(43,217,245,.12); color:var(--cian); font-size:15px; line-height:1; transition:transform .25s}
+.btn-det[aria-expanded="true"] .ic{transform:rotate(45deg)}
+.det{display:grid; grid-template-rows:0fr; transition:grid-template-rows .42s cubic-bezier(.16,1,.3,1)}
+.det.open{grid-template-rows:1fr}
+.det-clip{overflow:hidden; min-height:0}
+.det-in{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:17px 18px}
+.det-in ul{list-style:none; display:flex; flex-direction:column; gap:11px}
+.det-in li{position:relative; padding-left:19px; font-size:14.5px; color:#C6D2E1}
+.det-in li::before{content:''; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:2px;
+  background:var(--cian); transform:rotate(45deg)}
+
+.vars{display:flex; flex-wrap:wrap; gap:7px}
+.vars span{font-size:11.5px; color:#AFC0D4; background:var(--panel); border:1px solid var(--line-2);
+  border-radius:999px; padding:6px 12px}
+
+.ev{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px}
+.ev-g{display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.ev-g img{width:100%; height:112px; object-fit:cover; border-radius:8px; display:block;
+  border:1px solid var(--line-2); cursor:zoom-in; transition:transform .25s, border-color .25s}
+.ev-g img:hover{transform:scale(1.03); border-color:var(--cian)}
+
+/* ---------- CIERRE ---------- */
+.cierre{padding:64px 0 40px; border-top:1px solid var(--line)}
+.cat{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:13px; margin-top:30px}
+.cat article{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px}
+.cat h3{font-size:15.5px; margin-bottom:7px}
+.cat p{font-size:13.5px; color:var(--txt-2)}
+.cat .pr{margin-top:11px; padding-top:10px; border-top:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--cian)}
+.cat .pr span{color:var(--txt-2)}
+.iva{margin-top:16px; font-size:12.5px; color:var(--txt-2)}
+.iva b{color:var(--txt); font-weight:600}
+.cat .nn{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--cian); letter-spacing:.1em;
+  display:block; margin-bottom:9px}
+.cta{margin-top:34px; display:flex; flex-wrap:wrap; gap:13px; align-items:center}
+.btn-pdf{display:inline-flex; align-items:center; gap:11px; background:linear-gradient(100deg,var(--azul),var(--cian));
+  color:#04121C; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+  padding:15px 25px; border-radius:12px; text-decoration:none; border:none; cursor:pointer}
+.btn-pdf:focus-visible{outline:2px solid var(--cian); outline-offset:3px}
+.cta small{color:var(--txt-2); font-size:12.5px}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line); padding:34px 0 46px; margin-top:20px}
+.ft{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between}
+.ft img{height:30px; width:auto; display:block}
+.ft .unlock{font-family:'Space Grotesk',sans-serif; font-size:14.5px; font-weight:600; text-decoration:none;
+  color:var(--txt); display:inline-flex; align-items:center; gap:9px; transition:color .2s}
+.ft .unlock:hover{color:var(--cian)}
+.ft .unlock span{background:linear-gradient(100deg,var(--cian),var(--azul));
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.ft small{color:var(--txt-3,#5F7187); font-size:12px; width:100%}
+
+
+/* ---------- ANIMACIÓN DE ESCENA ---------- */
+.an-move{animation:anMove var(--dur,3.4s) cubic-bezier(.42,0,.58,1) infinite var(--dly,0s)}
+@keyframes anMove{0%{transform:translate(0,0);opacity:0}9%{opacity:1}
+  86%{opacity:1}100%{transform:translate(var(--mx,-88px),var(--my,51px));opacity:0}}
+.an-arms{animation:anArms var(--adur,2.4s) ease-in-out infinite var(--dly,0s)}
+@keyframes anArms{0%,100%{transform:translateY(0)}48%{transform:translateY(-13px)}}
+.an-bob{animation:anBob var(--adur,2.4s) ease-in-out infinite var(--dly,0s)}
+@keyframes anBob{0%,100%{transform:translateY(0)}48%{transform:translateY(-6px)}}
+.an-spin{animation:anSpin 2.2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes anSpin{to{transform:rotate(360deg)}}
+.an-wrap{animation:anWrap 3.6s ease-in-out infinite}
+@keyframes anWrap{0%{clip-path:inset(100% 0 0 0)}52%{clip-path:inset(0 0 0 0)}
+  88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+.an-scan{animation:anScan 3.2s ease-in-out infinite}
+@keyframes anScan{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--sx,-54px),var(--sy,31px))}}
+.an-pulse{animation:anPulse 1.9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes anPulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.an-rise{animation:anRise 3.2s ease-out infinite var(--dly,0s)}
+@keyframes anRise{0%{transform:translateY(-30px);opacity:0}18%{opacity:1}70%,100%{transform:translateY(0);opacity:1}}
+.an-roll{animation:anRoll 6s ease-in-out infinite}
+@keyframes anRoll{0%{transform:translate(96px,55px)}26%,74%{transform:translate(0,0)}100%{transform:translate(96px,55px)}}
+.an-walk{animation:anWalk var(--wdur,7s) ease-in-out infinite alternate var(--dly,0s)}
+@keyframes anWalk{from{transform:translate(0,0)}to{transform:translate(var(--wx,-110px),var(--wy,64px))}}
+
+/* viaje con caja: lleva, deja y regresa por otra */
+.an-go{animation:anGo var(--tdur,8s) linear infinite var(--dly,0s)}
+@keyframes anGo{0%{transform:translate(0,0);opacity:1}
+  44%{transform:translate(var(--tx,0px),var(--ty,0px));opacity:1}
+  47%,100%{transform:translate(var(--tx,0px),var(--ty,0px));opacity:0}}
+.an-back{animation:anBack var(--tdur,8s) linear infinite var(--dly,0s)}
+@keyframes anBack{0%,44%{transform:translate(var(--tx,0px),var(--ty,0px));opacity:0}
+  47%{transform:translate(var(--tx,0px),var(--ty,0px));opacity:1}
+  94%,100%{transform:translate(0,0);opacity:1}}
+/* caminar alrededor de la tarima */
+.an-orbit{animation:anOrbit var(--odur,7s) linear infinite var(--dly,0s)}
+@keyframes anOrbit{0%{transform:translate(0,0)}
+  25%{transform:translate(var(--ox,80px),var(--oy,46px))}
+  50%{transform:translate(calc(var(--ox,80px) * 2),0px)}
+  75%{transform:translate(var(--ox,80px),calc(var(--oy,46px) * -1))}
+  100%{transform:translate(0,0)}}
+/* barrer: la escoba pivota desde las manos */
+.an-sweep{animation:anSweep var(--adur,1.5s) ease-in-out infinite var(--dly,0s);
+  transform-box:fill-box; transform-origin:50% 6%}
+@keyframes anSweep{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+/* solapas de la caja que se abren y se cierran */
+.an-flapA{animation:anFlapA var(--fdur,6.4s) ease-in-out infinite var(--dly,0s);
+  transform-box:fill-box; transform-origin:0% 50%}
+@keyframes anFlapA{0%{transform:scaleX(1)}11%{transform:scaleX(.05)}
+  80%{transform:scaleX(.05)}92%,100%{transform:scaleX(1)}}
+.an-flapB{animation:anFlapB var(--fdur,6.4s) ease-in-out infinite var(--dly,0s);
+  transform-box:fill-box; transform-origin:100% 50%}
+@keyframes anFlapB{0%{transform:scaleX(1)}11%{transform:scaleX(.05)}
+  80%{transform:scaleX(.05)}92%,100%{transform:scaleX(1)}}
+/* producto que cambia de caja */
+.an-swap{animation:anSwap var(--fdur,6.4s) ease-in-out infinite var(--dly,0s)}
+@keyframes anSwap{0%{transform:translate(0,0);opacity:0}
+  20%{transform:translate(0,0);opacity:1}
+  40%{transform:translate(calc(var(--mx,40px) / 2),calc(var(--my,0px) / 2 - 20px))}
+  60%{transform:translate(var(--mx,40px),var(--my,0px))}
+  78%{transform:translate(var(--mx,40px),var(--my,0px));opacity:1}
+  86%,100%{transform:translate(var(--mx,40px),var(--my,0px));opacity:0}}
+.an-rot{animation:anRot var(--adur,1.8s) ease-in-out infinite var(--dly,0s);transform-box:fill-box;transform-origin:50% 92%}
+@keyframes anRot{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(11deg)}}
+
+/* ---------- TEMA CLARO POR ETAPA ---------- */
+.etapa.light{background:#F1F5FA; color:#101B2B; border-top-color:#D4DEEA;
+  box-shadow:0 0 0 100vmax #F1F5FA; clip-path:inset(0 -100vmax); padding:56px 0}
+.etapa.light h2{color:#0B1724}
+.etapa.light .sub{color:#4C5D74}
+.etapa.light .e-num{color:#0C5FA8; background:rgba(12,95,168,.08); border-color:rgba(12,95,168,.28)}
+.etapa.light .e-chip{color:#5B6C82; border-color:#C7D3E1}
+.etapa.light .e-price{color:#0B5A9E; border-color:rgba(11,90,158,.32); background:rgba(11,90,158,.07)}
+.etapa.light .e-price i{color:#5B6C82}
+.etapa.light .scene{background:linear-gradient(170deg,#FFFFFF,#E4EBF4); border-color:#CFDAE7}
+.etapa.light .btn-det{background:#FFFFFF; border-color:#C7D3E1; color:#101B2B}
+.etapa.light .btn-det:hover{border-color:#0C5FA8; background:#F7FAFD}
+.etapa.light .btn-det .ic{background:rgba(12,95,168,.12); color:#0C5FA8}
+.etapa.light .det-in{background:#FFFFFF; border-color:#D9E2EC}
+.etapa.light .det-in li{color:#36465B}
+.etapa.light .det-in li::before{background:#0C5FA8}
+.etapa.light .vars span{background:#FFFFFF; border-color:#C7D3E1; color:#3B4C62}
+.etapa.light .ev{background:#FFFFFF; border-color:#D9E2EC}
+.etapa.light .ev-g img{border-color:#D9E2EC}
+.etapa.light .floorline{background:linear-gradient(90deg,transparent,rgba(217,164,0,.45),transparent)}
+
+/* ---------- LIGHTBOX ---------- */
+#lb{position:fixed; inset:0; z-index:90; background:rgba(3,6,11,.93); display:none;
+  place-items:center; padding:28px; cursor:zoom-out; backdrop-filter:blur(5px)}
+#lb.on{display:grid}
+#lb img{max-width:min(1000px,94vw); max-height:88vh; border-radius:12px; border:1px solid var(--line-2)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <img src="img/ezwork-logo.png" alt="EZ Work">
+    <div class="hd-sep"></div>
+    <div class="hd-t">
+      <b>Proceso Operativo · Ragasa Industrias</b>
+      <span>Almacén Dicka</span>
+    </div>
+    <div class="hd-step">
+      <div class="n"><span id="stepNow">01</span><span style="color:var(--txt-3,#5F7187)">/08</span></div>
+      <div class="l">Etapa</div>
+    </div>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="kick"><i></i>Servicios de maniobra especializada</div>
+    <h1>Así trabajamos el <em>producto Ragasa</em>, de principio a fin.</h1>
+    <p>Un recorrido por los ocho servicios que prestamos dentro del almacén Dicka: desde que se enrampa el remolque de planta hasta que sale el pedido cargado. Cada servicio con su descripción, su tarifa y evidencia real de piso.</p>
+    <div class="hero-sc">
+      <svg width="15" height="24" viewBox="0 0 15 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="13" height="22" rx="6.5"/><line x1="7.5" y1="6" x2="7.5" y2="10" stroke-linecap="round"/></svg>
+      Desliza para recorrer
+    </div>
+  </section>
+
+  <div class="wrap" id="etapas"></div>
+
+  <section class="cierre wrap">
+    <div class="kick"><i></i>Catálogo de servicios</div>
+    <h2 style="font-size:clamp(25px,4.3vw,38px)">Todo lo que podemos hacer con su producto.</h2>
+    <div class="cat" id="catalogo"></div>
+
+    <div class="cta">
+      <button class="btn-pdf" id="btnPdf">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar One Page (PDF)
+      </button>
+      <small id="pdfNote"></small>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="ft">
+    <img src="img/ezwork-logo.png" alt="EZ Work">
+    <a class="unlock" href="https://xolotl.ai" target="_blank" rel="noopener">
+      <span>Unlock Your Project</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+    <small>Documento preparado para Ragasa Industrias · Operación almacén Dicka</small>
+  </div>
+</footer>
+
+<div id="lb"><img src="" alt=""></div>
+<script>
+/* ============ MOTOR ISOMÉTRICO ============ */
+const NS="http://www.w3.org/2000/svg";
+const S=34;
+
+function mk(t,a,p){const e=document.createElementNS(NS,t);
+  for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e;}
+function P(x,y,z,o){return [o.cx+(x-y)*S*0.866, o.cy+(x+y)*S*0.5-z*S];}
+function pts(a){return a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");}
+function sh(hex,f){const n=parseInt(hex.slice(1),16);
+  const c=[n>>16&255,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))));
+  return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");}
+
+/* temas */
+const TH={
+ dark :{floor:"#1B2838",floorHi:"#223247",edge:"#0D141E",line:"#FACC15",lineOp:.5,
+        rackA:"#F97316",rackB:"#2563EB",shadow:.42,ink:"#060A11",mist:"#0B121C",
+        label:"#DCE7F3",labelBg:"rgba(5,8,14,.86)",steel:"#8A99AC",steelDark:"#39465A"},
+ light:{floor:"#CFD8E4",floorHi:"#E2E9F2",edge:"#A9B6C7",line:"#D9A400",lineOp:.85,
+        rackA:"#E8650A",rackB:"#1D4ED8",shadow:.20,ink:"#2A3647",mist:"#EDF2F8",
+        label:"#15212F",labelBg:"rgba(255,255,255,.90)",steel:"#9AA8BA",steelDark:"#5C6B80"}
+};
+
+/* ---- primitivas ---- */
+function poly(g,pp,fill,o2){const e=mk("polygon",{points:pts(pp),fill:fill},g);
+  if(o2) for(const k in o2) e.setAttribute(k,o2[k]); return e;}
+
+/* caja con volumen, contorno y brillo superior */
+function box(g,o,x,y,z,w,d,h,c,op){
+  op=op||{}; const G=mk("g",op.cls?{class:op.cls}:{},g);
+  const st=op.stroke===false?null:sh(c,.42), sw=op.sw||.9;
+  const top=[P(x,y,z+h,o),P(x+w,y,z+h,o),P(x+w,y+d,z+h,o),P(x,y+d,z+h,o)];
+  const lf =[P(x,y+d,z,o),P(x+w,y+d,z,o),P(x+w,y+d,z+h,o),P(x,y+d,z+h,o)];
+  const rt =[P(x+w,y,z,o),P(x+w,y+d,z,o),P(x+w,y+d,z+h,o),P(x+w,y,z+h,o)];
+  const ex=st?{stroke:st,"stroke-width":sw,"stroke-linejoin":"round"}:null;
+  poly(G,rt,sh(c,.56),ex); poly(G,lf,sh(c,.79),ex); poly(G,top,sh(c,1.14),ex);
+  poly(G,top,"url(#gloss)",{"pointer-events":"none"});
+  return G;
+}
+/* sombra en piso */
+function shadow(g,o,x,y,w,d,amt){
+  const c=P(x+w/2,y+d/2,0,o), rx=(w+d)*S*0.47, ry=(w+d)*S*0.25;
+  mk("ellipse",{cx:c[0].toFixed(1),cy:c[1].toFixed(1),rx:rx.toFixed(1),ry:ry.toFixed(1),
+    fill:"url(#shade)",opacity:(amt||.5)},g);
+}
+/* cilindro vertical (rollo de emplaye, bote) */
+function cyl(g,o,x,y,z,r,h,c,cls){
+  const G=mk("g",cls?{class:cls}:{},g);
+  const b=P(x,y,z,o), t=P(x,y,z+h,o), rx=r*S*0.95, ry=r*S*0.55;
+  mk("path",{d:`M${b[0]-rx} ${b[1]} A${rx} ${ry} 0 0 0 ${b[0]+rx} ${b[1]} L${t[0]+rx} ${t[1]} L${t[0]-rx} ${t[1]} Z`,
+    fill:sh(c,.72),stroke:sh(c,.45),"stroke-width":.9},G);
+  mk("ellipse",{cx:t[0].toFixed(1),cy:t[1].toFixed(1),rx:rx.toFixed(1),ry:ry.toFixed(1),
+    fill:sh(c,1.12),stroke:sh(c,.45),"stroke-width":.9},G);
+  return G;
+}
+/* rueda */
+function wheel(g,o,x,y,z,r){
+  const c=P(x,y,z,o), rx=r*S*0.8, ry=r*S*0.95;
+  mk("ellipse",{cx:c[0].toFixed(1),cy:c[1].toFixed(1),rx:rx.toFixed(1),ry:ry.toFixed(1),
+    fill:"#1A212C",stroke:"#0B0F16","stroke-width":1},g);
+  mk("ellipse",{cx:c[0].toFixed(1),cy:c[1].toFixed(1),rx:(rx*.45).toFixed(1),ry:(ry*.45).toFixed(1),
+    fill:"#55606F"},g);
+}
+
+/* ---- objetos ---- */
+/* caja de cartón con cinta y solapas */
+function carton(g,o,x,y,z,w,d,h,brand,cls){
+  const G=box(g,o,x,y,z,w,d,h,"#C9A273",{cls:cls});
+  const mx=x+w/2;
+  poly(G,[P(mx-.03,y,z+h,o),P(mx+.03,y,z+h,o),P(mx+.03,y+d,z+h,o),P(mx-.03,y+d,z+h,o)],
+    "#A9875B",{opacity:.9});                                   // cinta
+  if(brand){
+    const t=z+h*.60,b=z+h*.30;
+    poly(G,[P(x+.05,y+d,b,o),P(x+w-.05,y+d,b,o),P(x+w-.05,y+d,t,o),P(x+.05,y+d,t,o)],brand,{opacity:.92});
+    poly(G,[P(x+w,y+.05,b,o),P(x+w,y+d-.05,b,o),P(x+w,y+d-.05,t,o),P(x+w,y+.05,t,o)],sh(brand,.74),{opacity:.92});
+  }
+  return G;
+}
+/* tarima con listones */
+function pallet(g,o,x,y,z,w,d,chep,T){
+  const c=chep?"#1668C9":"#C8A066", G=mk("g",{},g);
+  shadow(G,o,x,y,w,d,T.shadow);
+  for(let i=0;i<3;i++) box(G,o,x+i*(w/3)+.05,y+.05,z,w/3-.10,d-.10,.12,sh(c,.8),{sw:.6});
+  for(let i=0;i<4;i++) box(G,o,x,y+i*((d-.16)/3)+.03,z+.12,w,.16,.09,c,{sw:.6});
+  return G;
+}
+/* estiba de cajas */
+function stack(g,o,x,y,z,cols,rows,lvls,brand,cw,cls){
+  cw=cw||.62; const G=mk("g",cls?{class:cls}:{},g);
+  for(let l=0;l<lvls;l++) for(let r=rows-1;r>=0;r--) for(let c=cols-1;c>=0;c--)
+    carton(G,o,x+c*cw,y+r*cw,z+l*.47,cw-.05,cw-.05,.45,((l+r+c)%3===0)?brand:null);
+  return G;
+}
+/* emplaye */
+function filmWrap(g,o,x,y,z,w,d,h,cls){
+  const G=mk("g",{opacity:.34,class:cls||""},g);
+  poly(G,[P(x,y+d,z,o),P(x+w,y+d,z,o),P(x+w,y+d,z+h,o),P(x,y+d,z+h,o)],"#DCEBFA");
+  poly(G,[P(x+w,y,z,o),P(x+w,y+d,z,o),P(x+w,y+d,z+h,o),P(x+w,y,z+h,o)],"#B9D2E8");
+  poly(G,[P(x,y,z+h,o),P(x+w,y,z+h,o),P(x+w,y+d,z+h,o),P(x,y+d,z+h,o)],"#EEF6FF");
+  for(let k=1;k<4;k++){const zz=z+h*k/4;
+    poly(G,[P(x,y+d,zz,o),P(x+w,y+d,zz,o),P(x+w,y+d,zz+.03,o),P(x,y+d,zz+.03,o)],"#FFFFFF",{opacity:.5});}
+  return G;
+}
+/* etiqueta de identificación sobre la tarima */
+function tagLabel(g,o,x,y,z,col){
+  const a=P(x,y,z,o),b=P(x+.5,y,z,o),c=P(x+.5,y,z+.36,o),d=P(x,y,z+.36,o);
+  poly(g,[a,b,c,d],"#F7FAFD",{stroke:"#8FA3B8","stroke-width":.7});
+  poly(g,[P(x+.05,y,z+.26,o),P(x+.45,y,z+.26,o),P(x+.45,y,z+.30,o),P(x+.05,y,z+.30,o)],col||"#1A7DF5");
+  poly(g,[P(x+.05,y,z+.16,o),P(x+.35,y,z+.16,o),P(x+.35,y,z+.19,o),P(x+.05,y,z+.19,o)],"#AEBECF");
+}
+/* persona: proporción humana, chaleco, casco opcional */
+function person(g,o,x,y,z,op){
+  op=op||{}; const at={}; if(op.cls) at.class=op.cls; if(op.style) at.style=op.style;
+  const G=mk("g",at,g);
+  shadow(G,o,x-.05,y-.05,.7,.5,(op.T?op.T.shadow:.4)*.8);
+  const DEN="#3C5B83", DEN2="#33506F", SHIRT="#1D4ED8", VEST="#F97316", SKIN="#C98B5E";
+  box(G,o,x,y,z,.24,.26,.1,"#232A35",{sw:.6}); box(G,o,x+.3,y+.04,z,.24,.26,.1,"#232A35",{sw:.6});
+  box(G,o,x+.01,y+.01,z+.1,.22,.22,.92,DEN,{sw:.7});
+  box(G,o,x+.31,y+.05,z+.1,.22,.22,.92,DEN2,{sw:.7});
+  const body=mk("g",{class:op.body||""},G);
+  box(body,o,x-.02,y-.02,z+1.02,.58,.34,.52,SHIRT,{sw:.7});           // torso
+  box(body,o,x-.06,y-.06,z+1.08,.66,.42,.44,VEST,{sw:.7});            // chaleco
+  poly(body,[P(x-.06,y+.36,z+1.30,o),P(x+.60,y+.36,z+1.30,o),
+             P(x+.60,y+.36,z+1.38,o),P(x-.06,y+.36,z+1.38,o)],"#FBE38A");
+  poly(body,[P(x+.60,y-.06,z+1.30,o),P(x+.60,y+.36,z+1.30,o),
+             P(x+.60,y+.36,z+1.38,o),P(x+.60,y-.06,z+1.38,o)],"#E0C771");
+  const arms=mk("g",op.arms?{class:op.arms,style:op.style||""}:{},body);
+  box(arms,o,x-.16,y+.02,z+1.06,.14,.22,.46,sh(SHIRT,.86),{sw:.6});   // brazo
+  box(arms,o,x+.56,y+.06,z+1.06,.14,.22,.46,sh(SHIRT,.72),{sw:.6});
+  box(body,o,x+.14,y+.06,z+1.54,.22,.20,.1,SKIN,{sw:.6});             // cuello
+  const hd=P(x+.25,y+.16,z+1.80,o);
+  mk("ellipse",{cx:hd[0].toFixed(1),cy:hd[1].toFixed(1),rx:(S*.21).toFixed(1),ry:(S*.25).toFixed(1),
+    fill:SKIN,stroke:sh(SKIN,.6),"stroke-width":.8},body);
+  mk("path",{d:`M${hd[0]-S*.21} ${hd[1]-S*.03} A${S*.21} ${S*.25} 0 0 1 ${hd[0]+S*.21} ${hd[1]-S*.03} Z`,
+    fill:op.helmet?"#F2F5F9":"#17202C",stroke:op.helmet?"#B9C6D6":"#0C1119","stroke-width":.8},body);
+  return G;
+}
+/* remolque: cerrado, o en vista de corte para ver la carga */
+function trailer(g,o,x,y,z,len,open,T,cls){
+  const G=mk("g",cls?{class:cls}:{},g);
+  const body = T===TH.light?"#DCE3EC":"#74849A";
+  shadow(G,o,x,y,len,2.5,T.shadow);
+  box(G,o,x+.2,y+.25,z,len-.4,2.0,.5,T.steelDark,{sw:.8});                  // chasis
+  for(const dx of [len*.56,len*.80]){ wheel(G,o,x+dx,y+2.52,z+.26,.34); wheel(G,o,x+dx,y-.02,z+.26,.34); }
+  box(G,o,x+.45,y+.28,z,.14,.14,.5,T.steelDark,{sw:.5});
+  box(G,o,x+.45,y+2.08,z,.14,.14,.5,T.steelDark,{sw:.5});
+  if(!open){ box(G,o,x,y,z+.5,len,2.5,2.35,body,{sw:1}); return G; }
+  const z0=z+.5, zt=z0+2.3;
+  box(G,o,x,y,z0,len,2.5,.14,sh(body,.74),{sw:.7});                          // piso de la caja
+  poly(G,[P(x,y,z0,o),P(x+len,y,z0,o),P(x+len,y,zt,o),P(x,y,zt,o)],
+    sh(body,.86),{stroke:sh(body,.5),"stroke-width":1});                     // pared del fondo
+  for(let i=1;i<len;i+=.85)
+    poly(G,[P(x+i,y,z0,o),P(x+i+.05,y,z0,o),P(x+i+.05,y,zt,o),P(x+i,y,zt,o)],sh(body,.78));
+  poly(G,[P(x+len,y,z0,o),P(x+len,y+2.5,z0,o),P(x+len,y+2.5,zt,o),P(x+len,y,zt,o)],
+    sh(body,.60),{stroke:sh(body,.42),"stroke-width":1});                    // pared del fondo derecha
+  poly(G,[P(x,y,zt,o),P(x+len,y,zt,o),P(x+len,y+2.5,zt,o),P(x,y+2.5,zt,o)],
+    body,{opacity:.16});                                                     // techo insinuado
+  poly(G,[P(x,y,zt,o),P(x+len,y,zt,o),P(x+len,y,zt+.12,o),P(x,y,zt+.12,o)],sh(body,1.1));
+  poly(G,[P(x+len,y,zt,o),P(x+len,y+2.5,zt,o),P(x+len,y+2.5,zt+.12,o),P(x+len,y,zt+.12,o)],sh(body,.9));
+  box(G,o,x-.08,y-.9,z0,.12,.9,2.25,sh(body,.95),{sw:.7});                   // puerta abierta
+  box(G,o,x-.08,y+2.5,z0,.12,.9,2.25,sh(body,.88),{sw:.7});
+  return G;
+}
+
+/* piso del almacén */
+function floorSlab(g,o,w,d,T,line){
+  const G=mk("g",{},g);
+  box(G,o,-.5,-2.1,-.22,w+1,d+2.2,.22,T.floor,{stroke:false});
+  poly(G,[P(-.5,-2.1,0,o),P(w+.5,-2.1,0,o),P(w+.5,d+.1,0,o),P(-.5,d+.1,0,o)],"url(#floorG)",{opacity:.5});
+  if(line){
+    poly(G,[P(.2,d*.76,.001,o),P(w-.2,d*.76,.001,o),P(w-.2,d*.76+.13,.001,o),P(.2,d*.76+.13,.001,o)],
+      T.line,{opacity:T.lineOp});
+    poly(G,[P(.2,d*.76+.26,.001,o),P(w-.2,d*.76+.26,.001,o),P(w-.2,d*.76+.33,.001,o),P(.2,d*.76+.33,.001,o)],
+      T.line,{opacity:T.lineOp*.5});
+  }
+  return G;
+}
+/* rack de almacén */
+function rack(g,o,x,y,z,n,T){
+  const G=mk("g",{opacity:T===TH.light?.9:.78},g);
+  for(let i=0;i<=n;i++){ box(G,o,x+i*1.6,y,z,.15,.55,3.1,T.rackA,{sw:.7}); }
+  for(let lv=0;lv<3;lv++){
+    box(G,o,x,y+.2,z+lv*1.02,n*1.6+.15,.14,.13,T.rackB,{sw:.6});
+    box(G,o,x,y+.48,z+lv*1.02,n*1.6+.15,.14,.13,sh(T.rackB,.8),{sw:.6});
+  }
+  return G;
+}
+/* rampa de andén */
+function ramp(g,o,x,y,z,w,d,T){
+  const G=box(g,o,x,y,z,w,d,.55,T.steelDark,{sw:.8});
+  poly(G,[P(x,y,z+.55,o),P(x+w,y,z+.55,o),P(x+w,y+.16,z+.55,o),P(x,y+.16,z+.55,o)],T.line,{opacity:.8});
+  poly(G,[P(x,y+d-.16,z+.55,o),P(x+w,y+d-.16,z+.55,o),P(x+w,y+d,z+.55,o),P(x,y+d,z+.55,o)],T.line,{opacity:.8});
+  return G;
+}
+/* mesa de retrabajo */
+function table(g,o,x,y,z,w,d,T){
+  const G=mk("g",{},g); shadow(G,o,x,y,w,d,T.shadow);
+  for(const[dx,dy]of[[0,0],[w-.16,0],[0,d-.16],[w-.16,d-.16]])
+    box(G,o,x+dx,y+dy,z,.16,.16,.78,T.steelDark,{sw:.6});
+  box(G,o,x-.07,y-.07,z+.78,w+.14,d+.14,.1,T===TH.light?"#B8C4D4":"#4A5B70",{sw:.8});
+  return G;
+}
+/* etiquetas flotantes: se colocan tras encuadrar */
+function badge(svg,_x,_y,txt,col){ (svg._bd=svg._bd||[]).push([txt,col]); }
+function drawBadges(svg,vb,T){
+  const L=svg._bd||[]; if(!L.length) return;
+  const G=mk("g",{},svg);
+  L.forEach(([txt,col],i)=>{
+    const w=txt.length*7.9+36, px=vb.x+16, py=vb.y+16+i*31;
+    mk("rect",{x:px,y:py,width:w,height:25,rx:7,fill:T.labelBg,stroke:col,"stroke-width":1.1},G);
+    mk("circle",{cx:px+13,cy:py+12.5,r:3.6,fill:col},G);
+    const t=mk("text",{x:px+23,y:py+16.8,fill:T.label,"font-size":11,
+      "font-family":"JetBrains Mono, monospace","letter-spacing":".07em"},G);
+    t.textContent=txt;
+  });
+}
+/* lienzo + defs */
+function svgScene(T){
+  const s=mk("svg",{viewBox:"0 0 760 400",role:"img",preserveAspectRatio:"xMidYMid meet"});
+  const d=mk("defs",{},s);
+  const gl=mk("linearGradient",{id:"gloss",x1:"0",y1:"0",x2:".45",y2:"1"},d);
+  mk("stop",{offset:"0","stop-color":"#fff","stop-opacity":".26"},gl);
+  mk("stop",{offset:"1","stop-color":"#fff","stop-opacity":"0"},gl);
+  const fg=mk("linearGradient",{id:"floorG",x1:"0",y1:"0",x2:".3",y2:"1"},d);
+  mk("stop",{offset:"0","stop-color":T.floorHi,"stop-opacity":".9"},fg);
+  mk("stop",{offset:"1","stop-color":T.edge,"stop-opacity":".35"},fg);
+  const sg=mk("radialGradient",{id:"shade"},d);
+  mk("stop",{offset:"0","stop-color":T.ink,"stop-opacity":".55"},sg);
+  mk("stop",{offset:"1","stop-color":T.ink,"stop-opacity":"0"},sg);
+  s._T=T; s._world=mk("g",{},s); return s;
+}
+function fitScene(svg){
+  let bb; try{ bb=svg._world.getBBox(); }catch(e){ return; }
+  if(!bb||!bb.width) return;
+  const pad=30, vb={x:bb.x-pad,y:bb.y-pad-8,w:bb.width+pad*2,h:bb.height+pad*2+8};
+  const AR=1.72;
+  if(vb.w/vb.h<AR){ const nw=vb.h*AR; vb.x-=(nw-vb.w)/2; vb.w=nw; }
+  else { const nh=vb.w/AR; vb.y-=(nh-vb.h)/2; vb.h=nh; }
+  svg.setAttribute("viewBox",[vb.x,vb.y,vb.w,vb.h].map(n=>n.toFixed(1)).join(" "));
+  drawBadges(svg,vb,svg._T);
+}
+</script>
+<script>
+const AVE="#C62828", NUT="#2E7D5B", GT="#8D6E63", OLI="#1B3A2B", RED="#DC2626", GRN="#16A34A";
+
+/* caja en movimiento continuo */
+function mover(g,o,x,y,z,s2,brand,mx,my,dly,dur){
+  const G=mk("g",{class:"an-move",
+    style:`--mx:${mx}px;--my:${my}px;--dly:${dly}s;--dur:${dur||3.4}s`},g);
+  carton(G,o,x,y,z,s2,s2,.45,brand); return G;
+}
+/* tablet con el layout de Ragasa */
+function tablet(g,o,x,y,z,T){
+  const a=P(x,y,z,o),b=P(x+.62,y,z,o),c=P(x+.62,y,z+.44,o),d=P(x,y,z+.44,o);
+  poly(g,[a,b,c,d],T===TH.light?"#223044":"#0E1A2A",{stroke:"#2BD9F5","stroke-width":1.1});
+  for(let i=0;i<3;i++)
+    poly(g,[P(x+.07,y,z+.33-i*.09,o),P(x+.45-i*.09,y,z+.33-i*.09,o),
+            P(x+.45-i*.09,y,z+.36-i*.09,o),P(x+.07,y,z+.36-i*.09,o)],"#2BD9F5",{opacity:.85-i*.2});
+}
+
+
+/* pila de tarimas vacías */
+function palletStack(g,o,x,y,z,n,T,cls){
+  const G=mk("g",{class:cls||""},g);
+  shadow(G,o,x,y,1.3,1.6,T.shadow);
+  for(let i=0;i<n;i++){
+    const c=(i%3===0)?"#1668C9":"#C8A066";
+    box(G,o,x,y,z+i*.21,1.3,1.6,.11,sh(c,.92),{sw:.5});
+    for(let k=0;k<3;k++) box(G,o,x+k*.44+.05,y+.06,z+i*.21-.1,.34,1.48,.1,sh(c,.76),{sw:.4});
+  }
+  return G;
+}
+/* escoba */
+function broom(g,o,x,y,z,cls){
+  const G=mk("g",{class:cls||""},g);
+  box(G,o,x-.14,y-.1,z,.36,.3,.13,"#2F3B4C",{sw:.5});
+  box(G,o,x,y,z+.13,.07,.07,1.1,"#A77442",{sw:.4});
+  return G;
+}
+
+
+/* cadena humana: 4 personas pasándose cajas */
+function chain(g,o,T,x0,y0,dir,brands){
+  // dir = +1 del remolque al piso (hacia -x,+y) | -1 del piso al remolque (hacia +x,-y)
+  const step=.62, dur=3.4, px=(-step-step)*S*0.866*(dir>0?1:-1), py=0;
+  for(let i=0;i<4;i++){
+    const dly=(dur/4)*i;
+    person(g,o,x0-dir*step*i*1.0,y0+dir*step*i*1.0,0,
+      {T:T,arms:"an-arms",cls:"an-bob",helmet:i%2===1,
+       style:`--dly:${dly.toFixed(2)}s;--adur:${dur}s`});
+  }
+  for(let i=0;i<4;i++){
+    const dly=(dur/4)*i, last=(i===3);
+    const cx=x0-dir*step*i*1.0+dir*.42, cy=y0+dir*step*i*1.0-dir*.1;
+    const G=mk("g",{class:"an-move",
+      style:`--mx:${px.toFixed(0)}px;--my:${(last?py+38:py)}px;--dly:${dly.toFixed(2)}s;--dur:${dur}s`},g);
+    carton(G,o,cx,cy,1.32,.52,.52,.4,brands[i%brands.length]);
+  }
+}
+/* bote de basura con bolsa que cae */
+function bin(g,o,x,y,z,T){
+  const G=mk("g",{},g);
+  shadow(G,o,x,y,.6,.6,T.shadow);
+  cyl(G,o,x,y,z,.31,.72,T===TH.light?"#7C8798":"#49566A");
+  const bag=mk("g",{class:"an-move",style:"--mx:0px;--my:44px;--dly:.4s;--dur:2.8s"},G);
+  box(bag,o,x-.16,y-.16,z+1.3,.32,.32,.3,"#2C3645",{sw:.5});
+  return G;
+}
+/* trapeador */
+function mop(g,o,x,y,z,cls,dly){
+  const G=mk("g",{class:cls||"",style:dly?`--dly:${dly}s`:""},g);
+  box(G,o,x-.2,y-.14,z,.46,.34,.1,"#9FD2E8",{sw:.5});
+  box(G,o,x,y,z+.1,.07,.07,1.1,"#8D97A6",{sw:.4});
+  return G;
+}
+/* residuos en el piso */
+function debris(g,o,x,y,T){
+  const G=mk("g",{},g);
+  for(const[dx,dy,s2,c] of [[0,0,.14,"#8E9AAB"],[.26,.12,.1,"#B0A38C"],[.1,.3,.12,"#7D8898"],
+                            [.42,.3,.09,"#A3B0C0"],[.3,.52,.11,"#95A1B1"]])
+    box(G,o,x+dx,y+dy,0,s2,s2,s2*.6,c,{sw:.4});
+  return G;
+}
+
+
+/* persona que recorre el almacén */
+function walker(g,o,x,y,wx,wy,dur,dly,op,carry){
+  const G=mk("g",{class:"an-walk",
+    style:`--wx:${wx}px;--wy:${wy}px;--wdur:${dur}s;--dly:${dly}s`},g);
+  person(G,o,x,y,0,op);
+  if(carry) carton(G,o,x+.1,y-.3,1.3,.5,.5,.4,carry);
+  return G;
+}
+/* caja abierta con producto a la vista */
+function openBox(g,o,x,y,z,w,h,brand){
+  const G=mk("g",{},g);
+  box(G,o,x,y,z,w,w,h,"#C9A273",{sw:.8});
+  poly(G,[P(x+.05,y+.05,z+h,o),P(x+w-.05,y+.05,z+h,o),
+          P(x+w-.05,y+w-.05,z+h,o),P(x+.05,y+w-.05,z+h,o)],"#7E6039");
+  const n=2, s2=(w-.16)/n;
+  for(let a=0;a<n;a++) for(let b=0;b<n;b++)
+    cyl(G,o,x+.08+s2*(a+.5),y+.08+s2*(b+.5),z+h-.1,s2*.26,.3,brand||"#E7C83E");
+  poly(G,[P(x,y+w,z+h,o),P(x+w,y+w,z+h,o),P(x+w,y+w+.34,z+h+.2,o),P(x,y+w+.34,z+h+.2,o)],
+    "#B8945F",{stroke:"#8A6B45","stroke-width":.7});
+  poly(G,[P(x+w,y,z+h,o),P(x+w,y+w,z+h,o),P(x+w+.34,y+w,z+h+.2,o),P(x+w+.34,y,z+h+.2,o)],
+    "#A8855440".slice(0,7),{stroke:"#8A6B45","stroke-width":.7});
+  return G;
+}
+
+
+/* ciclo completo: toma una caja, la lleva, la deja y regresa por otra */
+function trip(g,o,T,x,y,tx,ty,dur,dly,brand,op){
+  op=Object.assign({T:T},op||{});
+  const st=`--tx:${tx}px;--ty:${ty}px;--tdur:${dur}s;--dly:${dly}s`;
+  const go=mk("g",{class:"an-go",style:st},g);
+  person(go,o,x,y,0,op);
+  carton(go,o,x+.1,y-.36,1.26,.54,.54,.42,brand);
+  const back=mk("g",{class:"an-back",style:st},g);
+  person(back,o,x,y,0,Object.assign({},op,{arms:""}));
+  return g;
+}
+/* persona barriendo: sujeta la escoba y la escoba pivota desde sus manos */
+function sweeper(g,o,T,x,y,dly,adur){
+  const G=mk("g",{},g);
+  person(G,o,x,y,0,{T:T,arms:""});
+  const sw=mk("g",{class:"an-sweep",style:`--dly:${dly||0}s;--adur:${adur||1.5}s`},G);
+  const top=P(x+.60,y+.24,1.22,o), mid=P(x+.86,y+.50,.14,o);
+  mk("line",{x1:top[0].toFixed(1),y1:top[1].toFixed(1),x2:mid[0].toFixed(1),y2:mid[1].toFixed(1),
+    stroke:"#A77442","stroke-width":4.5,"stroke-linecap":"round"},sw);
+  box(sw,o,x+.70,y+.36,0,.38,.30,.13,"#2F3B4C",{sw:.5});
+  return G;
+}
+/* persona trapeando */
+function mopper(g,o,T,x,y,dly,adur){
+  const G=mk("g",{},g);
+  person(G,o,x,y,0,{T:T,arms:"",helmet:true});
+  const sw=mk("g",{class:"an-sweep",style:`--dly:${dly||0}s;--adur:${adur||1.9}s`},G);
+  const top=P(x+.60,y+.24,1.22,o), mid=P(x+.86,y+.50,.12,o);
+  mk("line",{x1:top[0].toFixed(1),y1:top[1].toFixed(1),x2:mid[0].toFixed(1),y2:mid[1].toFixed(1),
+    stroke:"#8D97A6","stroke-width":4.5,"stroke-linecap":"round"},sw);
+  box(sw,o,x+.68,y+.34,0,.46,.36,.1,"#9FD2E8",{sw:.5});
+  return G;
+}
+/* caja que se abre, muestra su interior y se cierra */
+function boxLid(g,o,x,y,z,w,h,prod,dly,dur){
+  const G=mk("g",{},g);
+  box(G,o,x,y,z,w,w,h,"#C9A273",{sw:.8});
+  poly(G,[P(x+.06,y+.06,z+h,o),P(x+w-.06,y+.06,z+h,o),
+          P(x+w-.06,y+w-.06,z+h,o),P(x+.06,y+w-.06,z+h,o)],"#795B38");
+  for(let a=0;a<2;a++) for(let b=0;b<2;b++)
+    cyl(G,o,x+.2+a*.36,y+.2+b*.36,z+h-.14,.13,.26,prod||"#E7C83E");
+  const st=`--dly:${dly||0}s;--fdur:${dur||6.4}s`;
+  const la=mk("g",{class:"an-flapA",style:st},G), lb=mk("g",{class:"an-flapB",style:st},G);
+  poly(la,[P(x,y,z+h,o),P(x+w/2,y,z+h,o),P(x+w/2,y+w,z+h,o),P(x,y+w,z+h,o)],
+    "#D4AE7E",{stroke:"#8A6B45","stroke-width":.7});
+  poly(lb,[P(x+w/2,y,z+h,o),P(x+w,y,z+h,o),P(x+w,y+w,z+h,o),P(x+w/2,y+w,z+h,o)],
+    "#C7A173",{stroke:"#8A6B45","stroke-width":.7});
+  return G;
+}
+/* producto que pasa de una caja a otra */
+function swapItem(g,o,x,y,z,mx,my,color,dly,dur){
+  const G=mk("g",{class:"an-swap",
+    style:`--mx:${mx}px;--my:${my}px;--dly:${dly}s;--fdur:${dur||6.4}s`},g);
+  cyl(G,o,x,y,z,.13,.3,color||"#E7C83E"); return G;
+}
+
+const SC = {
+/* ---------- 01 DESCARGA ---------- */
+descarga(T){ const s=svgScene(T), o={cx:336,cy:150}, g=s._world;
+  floorSlab(g,o,9.2,6.2,T,true); rack(g,o,.3,-1.7,0,3,T);
+  ramp(g,o,3.8,.25,0,1.15,2.6,T);
+  trailer(g,o,4.9,.25,.12,4.3,true,T);
+  stack(g,o,5.5,.55,.76,3,3,3,AVE,.6);
+  chain(g,o,T,4.25,.85,1,[AVE,NUT,GT,OLI]);
+  pallet(g,o,.5,3.5,0,2.0,2.0,false,T); stack(g,o,.6,3.6,.21,3,3,2,NUT,.58);
+  pallet(g,o,2.9,4.5,0,1.7,1.7,true,T);  stack(g,o,3.0,4.6,.21,2,2,2,GT,.58);
+  badge(s,0,0,"REMOLQUE DE PLANTA","#2BD9F5"); badge(s,0,0,"CADENA DE DESCARGA A PISO","#F97316");
+  return s; },
+
+/* ---------- 02 ARMADO Y FLEJADO ---------- */
+armado(T){ const s=svgScene(T), o={cx:344,cy:170}, g=s._world;
+  floorSlab(g,o,8.8,6,T,false); rack(g,o,.2,-1.8,0,3,T);
+  pallet(g,o,5.0,.9,0,1.8,1.8,false,T); stack(g,o,5.1,1.0,.21,3,3,2,NUT,.55);
+  pallet(g,o,1.1,2.1,0,2.2,2.2,false,T);
+  stack(g,o,1.2,2.2,.21,3,3,4,AVE,.6);
+  filmWrap(g,o,1.15,2.15,.21,2.1,2.1,1.9,"an-wrap");
+  tagLabel(g,o,1.4,2.1,.5,"#1A7DF5");
+  trip(g,o,T,4.8,1.4,-124,-17,7,0,AVE,{arms:"an-arms",style:"--adur:1.8s"});
+  const orb=mk("g",{class:"an-orbit",style:"--ox:85px;--oy:49px;--odur:7.6s"},g);
+  person(orb,o,.6,3.7,0,{T:T,arms:"",helmet:true});
+  cyl(orb,o,1.25,3.95,.78,.17,.5,"#E3F0FB","an-spin");
+  badge(s,0,0,"ESTIBA SOBRE TARIMA","#1A7DF5"); badge(s,0,0,"EMPLAYE E IDENTIFICACIÓN","#16A34A");
+  return s; },
+
+/* ---------- 03 TRASPALEO ---------- */
+traspaleo(T){ const s=svgScene(T), o={cx:350,cy:178}, g=s._world;
+  floorSlab(g,o,8.8,5.8,T,false); rack(g,o,.1,-1.8,0,3,T);
+  pallet(g,o,.8,1.5,0,2.2,2.2,false,T); stack(g,o,.9,1.6,.21,3,3,2,GT,.6);
+  pallet(g,o,5.2,1.5,0,2.2,2.2,true,T);
+  const gr=mk("g",{class:"an-rise",style:"--dly:.5s"},g);
+  stack(gr,o,5.3,1.6,.21,3,3,3,GT,.6);
+  trip(g,o,T,2.3,2.2,65,37,7,0,GT,{arms:"an-arms",style:"--adur:1.7s"});
+  trip(g,o,T,2.3,3.4,65,37,7,3.5,GT,{arms:"an-arms",helmet:true,style:"--adur:1.9s"});
+  badge(s,0,0,"TARIMA DE MADERA","#C8A066"); badge(s,0,0,"TARIMA CHEP","#1668C9");
+  return s; },
+
+/* ---------- 04 PICKING ---------- */
+picking(T){ const s=svgScene(T), o={cx:336,cy:176}, g=s._world;
+  floorSlab(g,o,8.8,6,T,false); rack(g,o,.1,-1.8,0,3,T);
+  person(g,o,1.9,1.1,0,{T:T,arms:"an-arms",style:"--adur:3.2s"});
+  person(g,o,4.0,1.1,0,{T:T,arms:"an-arms",helmet:true,style:"--adur:3.2s;--dly:1.1s"});
+  table(g,o,1.5,2.0,0,4.5,1.5,T);
+  boxLid(g,o,1.75,2.2,.88,.78,.5,"#E7C83E",0,6.4);
+  boxLid(g,o,2.80,2.2,.88,.78,.5,"#8FBF6A",.25,6.4);
+  boxLid(g,o,3.85,2.2,.88,.78,.5,"#E7C83E",.5,6.4);
+  swapItem(g,o,1.95,2.4,1.26,31,18,"#E7C83E",1.3,6.4);
+  swapItem(g,o,3.05,2.4,1.26,-31,-18,"#8FBF6A",2.1,6.4);
+  swapItem(g,o,4.05,2.4,1.26,-31,-18,"#E7C83E",2.9,6.4);
+  box(g,o,4.9,2.2,.88,.78,.78,.12,"#CDB089",{sw:.6});
+  const pr=mk("g",{class:"an-rise",style:"--dly:.2s"},g);
+  cyl(pr,o,5.1,2.45,1.0,.17,.6,"#E7C83E");
+  box(pr,o,5.32,2.32,1.0,.28,.26,.32,"#2E7D5B",{sw:.6});
+  person(g,o,2.2,3.9,0,{T:T,arms:"an-arms",style:"--adur:3.2s;--dly:.5s"});
+  person(g,o,4.2,3.9,0,{T:T,arms:"an-arms",style:"--adur:3.2s;--dly:1.6s"});
+  pallet(g,o,6.4,3.2,0,1.9,1.9,true,T); stack(g,o,6.5,3.3,.21,3,3,2,NUT,.55);
+  badge(s,0,0,"ABRIR, REVISAR Y CERRAR LA CAJA","#1A7DF5");
+  badge(s,0,0,"CAMBIO DE PRODUCTO ENTRE CAJAS","#D9A400");
+  return s; },
+
+/* ---------- 05 RECUPERACIÓN ---------- */
+recuperacion(T){ const s=svgScene(T), o={cx:350,cy:186}, g=s._world;
+  floorSlab(g,o,9,5.8,T,false); rack(g,o,.1,-1.8,0,3,T);
+  table(g,o,2.6,1.8,0,2.8,1.8,T);
+  carton(g,o,2.9,2.05,.88,.62,.62,.45,NUT); carton(g,o,3.7,2.05,.88,.62,.62,.45,NUT);
+  carton(g,o,4.5,2.05,.88,.62,.62,.45,NUT);
+  const sc=mk("g",{class:"an-scan",style:"--sx:-47px;--sy:27px"},g);
+  const c0=P(4.8,2.35,1.5,o);
+  mk("circle",{cx:c0[0].toFixed(1),cy:c0[1].toFixed(1),r:16,fill:"none",
+    stroke:"#2BD9F5","stroke-width":2.2},sc);
+  mk("line",{x1:(c0[0]+11).toFixed(1),y1:(c0[1]+11).toFixed(1),
+    x2:(c0[0]+23).toFixed(1),y2:(c0[1]+23).toFixed(1),stroke:"#2BD9F5","stroke-width":2.6,
+    "stroke-linecap":"round"},sc);
+  mk("circle",{cx:c0[0].toFixed(1),cy:c0[1].toFixed(1),r:16,fill:"none",
+    stroke:"#EF4444","stroke-width":2,class:"an-pulse"},sc);
+  pallet(g,o,.2,3.1,0,1.9,1.9,true,T); stack(g,o,.3,3.2,.21,3,3,2,NUT,.55);
+  filmWrap(g,o,.25,3.15,.21,1.8,1.8,1.0);
+  box(g,o,.5,3.0,1.3,.52,.04,.34,GRN,{sw:.5});
+  pallet(g,o,6.6,3.1,0,1.6,1.6,false,T); stack(g,o,6.7,3.2,.21,2,2,1,null,.55);
+  box(g,o,6.85,3.0,.72,.46,.04,.3,RED,{sw:.5});
+  mover(g,o,3.4,2.4,1.25,.56,NUT,-112,64,0,3.6);
+  mover(g,o,4.2,2.4,1.25,.56,null,112,64,1.8,3.6);
+  person(g,o,3.0,4.1,0,{T:T,arms:"an-arms",cls:"an-bob"});
+  person(g,o,5.0,3.2,0,{T:T,helmet:true,arms:"an-arms"});
+  badge(s,0,0,"CONFORME","#16A34A"); badge(s,0,0,"NO CONFORME","#EF4444");
+  badge(s,0,0,"LIBERADO CON ETIQUETA","#2BD9F5");
+  return s; },
+
+/* ---------- 06 PIE DE CAJA ---------- */
+pie(T){ const s=svgScene(T), o={cx:286,cy:150}, g=s._world;
+  floorSlab(g,o,10,6.6,T,true); rack(g,o,.1,-1.8,0,3,T);
+  ramp(g,o,7.3,.5,0,1.15,3.2,T);
+  trailer(g,o,8.45,.5,.12,3.0,true,T);
+  const ri=mk("g",{class:"an-rise",style:"--dly:.5s"},g);
+  stack(ri,o,8.9,.75,.76,2,2,2,AVE,.58);
+  const mix=[[AVE,3],[NUT,2],[GT,2]];
+  mix.forEach((m,i)=>{ pallet(g,o,.9+i*1.5,2.3,0,1.3,1.7,i%2===0,T);
+    stack(g,o,.95+i*1.5,2.35,.21,2,3,m[1],m[0],.58); });
+  pallet(g,o,5.4,2.3,0,1.5,1.7,true,T); stack(g,o,5.45,2.35,.21,2,3,1,OLI,.58);
+  person(g,o,2.6,.8,0,{T:T,cls:"an-bob"}); tablet(g,o,2.55,.6,1.15,T);
+  trip(g,o,T,1.3,4.5,177,102,8,0,AVE,{arms:"an-arms",style:"--adur:1.7s"});
+  trip(g,o,T,2.9,4.9,130,75,8,2.7,NUT,{arms:"an-arms",helmet:true,style:"--adur:1.8s"});
+  trip(g,o,T,4.5,5.2,83,48,8,5.4,GT,{arms:"an-arms",style:"--adur:1.9s"});
+  badge(s,0,0,"SURTIDO POR LAYOUT","#1A7DF5"); badge(s,0,0,"PIE DE CAJA","#D9A400");
+  return s; },
+
+/* ---------- 07 CARGA ---------- */
+carga(T){ const s=svgScene(T), o={cx:320,cy:150}, g=s._world;
+  floorSlab(g,o,9.2,6,T,true); rack(g,o,.2,-1.8,0,3,T);
+  ramp(g,o,3.7,.35,0,1.15,2.6,T); trailer(g,o,4.8,.35,.12,4.5,true,T);
+  stack(g,o,5.4,.6,.76,2,3,2,AVE,.58);
+  const ri=mk("g",{class:"an-rise",style:"--dly:.4s"},g);
+  stack(ri,o,6.7,.6,.76,3,3,3,NUT,.58);
+  chain(g,o,T,2.0,3.0,-1,[GT,OLI,AVE,NUT]);
+  pallet(g,o,.4,4.1,0,1.8,1.8,true,T); stack(g,o,.5,4.2,.21,2,2,2,AVE,.58);
+  badge(s,0,0,"REMOLQUE ENRAMPADO","#2BD9F5"); badge(s,0,0,"CADENA DE CARGA A GRANEL","#F97316");
+  return s; },
+
+/* ---------- 08 AYUDANTES GENERALES ---------- */
+ayudantes(T){ const s=svgScene(T), o={cx:324,cy:158}, g=s._world;
+  floorSlab(g,o,8.8,5.6,T,true); rack(g,o,.2,-1.8,0,3,T);
+  pallet(g,o,.5,-1.6,1.03,1.4,1.4,true,T); stack(g,o,.6,-1.5,1.24,2,2,1,NUT,.55);
+  pallet(g,o,3.4,-1.6,2.05,1.4,1.4,false,T); stack(g,o,3.5,-1.5,2.26,2,2,1,AVE,.55);
+  palletStack(g,o,5.9,.6,0,7,T);
+  trip(g,o,T,2.9,.9,86,50,8,0,GT,{arms:"an-arms",helmet:true,style:"--adur:1.8s"});
+  debris(g,o,1.0,1.9,T);
+  const br=mk("g",{class:"an-walk",style:"--wx:96px;--wy:55px;--wdur:8s"},g);
+  sweeper(br,o,T,1.3,1.6,0,1.5);
+  pallet(g,o,.3,3.5,0,1.6,1.6,true,T); stack(g,o,.4,3.6,.21,2,2,2,OLI,.55);
+  bin(g,o,4.2,3.9,0,T);
+  trip(g,o,T,2.7,3.3,44,25,6,.9,"#2C3645",{arms:"an-arms",style:"--adur:2.4s"});
+  debris(g,o,6.2,2.6,T);
+  const mp=mk("g",{class:"an-walk",style:"--wx:-78px;--wy:45px;--wdur:7.5s;--dly:.6s"},g);
+  mopper(mp,o,T,6.2,2.2,.4,1.9);
+  badge(s,0,0,"JORNADA DE 8 HORAS","#1A7DF5");
+  badge(s,0,0,"LIMPIEZA Y ACTIVIDADES GENERALES","#D9A400");
+  return s; }
+};
+
+const ETAPAS=[
+{n:"01",chip:"Servicio · Descarga",precio:"$2.50 <i>/ caja</i> &nbsp;·&nbsp; $3.00 <i>/ caja en DH</i>",t:"Descarga",
+ sub:"Del remolque de planta al piso de la bodega.",esc:"descarga",
+ det:["Recibimos los remolques que llegan de planta con producto terminado Ragasa, con distintos tipos de producto en un mismo embarque.",
+      "La carga viene a granel, estibada a mano y sin tarima: garrafas de 20 litros, cajas de botella y presentaciones de promoción.",
+      "Nuestros maniobristas descargan a piso de la bodega Dicka y ordenan el producto por tipo y presentación.",
+      "El producto queda disponible para armar los pedidos conforme a las instrucciones de Ragasa."],
+ ev:[["ev-descarga-garrafas","Garrafas de 20 L estibadas dentro del remolque"],
+     ["ev-descarga-cajas","Cajas de producto Ave en remolque"],
+     ["ev-descarga-gran-tradicion","Embarque de Gran Tradición 500 ml"],
+     ["ev-descarga-nutrioli","Nutrioli 720 ml y Nutrioli Spray"]]},
+
+{n:"02",chip:"Preparación de pedidos",precio:"Incluido en Picking",t:"Armado y flejado de tarimas",
+ sub:"Estiba, emplaye e identificación lista para almacén.",esc:"armado",
+ det:["Estibamos el producto sobre tarima por tipo y presentación, cuidando el amarre de cada cama.",
+      "Flejamos y emplayamos la tarima completa para asegurar la carga y evitar daño en maniobra.",
+      "Marcamos cantidad y fecha, y colocamos la etiqueta de Identificación de Producto de Ragasa.",
+      "La tarima queda lista para ubicarse en rack o para pasar a su siguiente proceso."],
+ ev:[["ev-tarima-madera","Tarima de madera armada, emplayada e identificada"],
+     ["ev-chep-emplayada","Tarima emplayada lista para ubicación"]]},
+
+{n:"03",chip:"Preparación de pedidos",precio:"Incluido en Picking",t:"Traspaleo",
+ sub:"Cambio de producto entre tarima CHEP y tarima de madera.",esc:"traspaleo",
+ det:["Trasladamos el producto de tarima de madera a tarima CHEP, o a la inversa, según lo requiera el pedido o el almacén.",
+      "Revisamos la estiba y el estado del producto durante el cambio.",
+      "Volvemos a emplayar e identificar la tarima terminada.",
+      "Entregamos las tarimas formadas y alineadas en pasillo, listas para ubicación o embarque."],
+ ev:[["ev-chep-pasillo","Tarimas traspaleadas a CHEP, formadas en pasillo"],
+     ["ev-chep-emplayada","Tarima CHEP emplayada e identificada"]]},
+
+{n:"04",chip:"Servicio · Picking",precio:"$2.00 <i>/ caja</i>",t:"Picking",
+ sub:"Retrabajo detallado del producto, caja por caja.",esc:"picking",
+ vars:["Armado de promociones","Desarmado de promociones","Re-etiquetado","Re-acomodo","Conteo de códigos","Re-empaque"],
+ det:["Revisamos a detalle las cajas y el producto pieza por pieza, según lo que indique Ragasa.",
+      "Armamos y desarmamos promociones: producto, charola y envoltura, como el aceite Nutrioli con pasta de regalo.",
+      "Re-etiquetamos, re-acomodamos, contamos códigos y re-empacamos el producto que lo requiera.",
+      "Entregamos el producto terminado y listo para venta o para su siguiente etapa."],
+ ev:[["ev-promocion","Promoción armada: Nutrioli 850 ml con pasta de regalo"]]},
+
+{n:"05",chip:"Picking · Variante",precio:"$2.50 <i>/ caja</i>",t:"Recuperación de producto",
+ sub:"Separación de producto Conforme y No Conforme.",esc:"recuperacion",
+ det:["Cuando un embarque se contamina con plaga, revisamos caja por caja y pieza por pieza.",
+      "Separamos el producto Conforme, libre de plaga, del producto No Conforme.",
+      "Reempacamos el producto conforme por tipo, lo encintamos de nuevo y lo clasificamos.",
+      "Armamos y emplayamos las tarimas por producto y las entregamos liberadas con su etiqueta de aceptación."],
+ ev:[["ev-plaga-deteccion","Detección de plaga durante la revisión"],
+     ["ev-recuperacion","Producto recuperado y reempacado por tipo"],
+     ["ev-etiqueta-aceptado","Tarima liberada con etiqueta de aceptación"]]},
+
+{n:"06",chip:"Picking · Variante",precio:"Incluido en el servicio de Carga",t:"Preparación de pedidos",
+ sub:"Surtido por layout de Ragasa y concentración en Pie de Caja.",esc:"pie",
+ det:["El supervisor de Control de Calidad de Ragasa nos comparte el layout del producto que cargará el remolque.",
+      "Surtimos cajas de distintas tarimas y de distintos productos conforme a ese layout.",
+      "Concentramos el pedido en Pie de Caja: la zona del almacén junto a la rampa de carga.",
+      "El pedido queda armado y listo para que se enrampe el remolque e inicie la carga."],
+ ev:[["ev-chep-pasillo","Tarimas disponibles para surtir el pedido"],
+     ["ev-tarima-madera","Producto identificado listo para surtido"]]},
+
+{n:"07",chip:"Servicio · Carga",precio:"$2.50 <i>/ caja</i> &nbsp;·&nbsp; $3.00 <i>/ caja en DH</i>",t:"Carga",
+ sub:"Estiba a granel dentro del remolque, conforme al layout.",esc:"carga",
+ det:["Se enrampa el remolque en el andén y comenzamos la carga del pedido.",
+      "Cargamos a granel, combinando los distintos tipos de producto que indica el layout.",
+      "Acomodamos por bloques y por peso para asegurar la estiba durante el traslado.",
+      "Cerramos el embarque con la evidencia del producto cargado."],
+ ev:[["ev-carga-granel","Carga a granel con distintos tipos de producto"],
+     ["ev-descarga-cajas","Acomodo por bloques dentro del remolque"]]},
+
+{n:"08",chip:"Servicio · Jornada",t:"Ayudantes Generales",
+ precio:"$1,200 <i>por persona</i>",
+ sub:"Personal en su almacén por jornada laboral, para lo que la operación necesite ese día.",esc:"ayudantes",
+ vars:["Limpieza","Acomodo de tarimas","Apoyo a inventarios","Picking","Retrabajos","Movimientos internos"],
+ det:["Colocamos ayudantes generales en su almacén por jornadas de 8 horas al día, con un máximo de 48 horas (vigente hasta el 31 de diciembre de 2026).",
+      "Realizan cualquiera de las actividades de los servicios anteriores y además limpieza, acomodo de tarimas, apoyo a inventarios, picking, retrabajos y movimientos internos.",
+      "La diferencia con los demás servicios: no trabajan por objetivo específico, sino por jornada laboral.",
+      "Usted dispone del tiempo del personal según lo que requiera la operación en el día."],
+ ev:[["ev-tarimas-vacias","Acomodo y estiba de tarimas vacías"],
+     ["ev-chep-pasillo","Apoyo en acomodo y movimientos internos"]]}
+];
+
+const CAT=[
+ ["01","Descarga","Bajamos a piso el producto que llega de planta y lo ordenamos por tipo.",
+  "$2.50 / caja","$3.00 / caja en DH"],
+ ["02","Armado y flejado de tarimas","Estiba, emplaye, marcado e identificación lista para almacén.",
+  "Incluido en Picking",""],
+ ["03","Traspaleo","Cambio de producto entre tarima CHEP y tarima de madera.",
+  "Incluido en Picking",""],
+ ["04","Picking","Retrabajo caja por caja: promociones, re-etiquetado, re-acomodo, conteo de códigos y re-empaque.",
+  "$2.00 / caja",""],
+ ["05","Recuperación de producto","Separación de Conforme y No Conforme, reempaque y liberación.",
+  "$2.50 / caja",""],
+ ["06","Preparación de pedidos","Surtido por layout y concentración del pedido en Pie de Caja.",
+  "Incluido en Carga",""],
+ ["07","Carga","Estibamos el pedido a granel dentro del remolque conforme al layout.",
+  "$2.50 / caja","$3.00 / caja en DH"],
+ ["08","Ayudantes Generales","Personal por jornada de 8 horas para limpieza, acomodo de tarimas, inventarios, picking, retrabajos y movimientos internos.",
+  "$1,200 por persona",""]
+];
+
+/* ================= RENDER ================= */
+const TEMAS=["dark","light","dark","light","dark","light","dark","light"];
+const cont=document.getElementById("etapas");
+ETAPAS.forEach((e,i)=>{
+  const modo=TEMAS[i], T=TH[modo];
+  const sec=document.createElement("section");
+  sec.className="etapa"+(modo==="light"?" light":"");
+  sec.dataset.step=e.n; sec.id="e"+e.n;
+  sec.innerHTML=`
+    <div class="e-head">
+      <div class="e-num">${e.n}</div>
+      <div class="e-ttl">
+        <span class="e-chip">${e.chip}</span>${e.precio?`<span class="e-price">${e.precio}</span>`:""}
+        <h2>${e.t}</h2>
+        <p class="sub">${e.sub}</p>
+      </div>
+    </div>
+    <div class="e-grid">
+      <div class="scene"><div class="floorline"></div></div>
+      <div class="side">
+        <button class="btn-det" aria-expanded="false" aria-controls="d${i}">
+          Ver detalle del servicio <span class="ic">+</span>
+        </button>
+        <div class="det" id="d${i}"><div class="det-clip"><div class="det-in">
+          <ul>${e.det.map(d=>`<li>${d}</li>`).join("")}</ul>
+          ${e.vars?`<div class="vars" style="margin-top:15px">${e.vars.map(v=>`<span>${v}</span>`).join("")}</div>`:""}
+        </div></div></div>
+        <div class="ev">
+          <div class="ev-g">${e.ev.map(v=>`<img src="img/${v[0]}.jpg" alt="${v[1]}" title="${v[1]}" loading="lazy">`).join("")}</div>
+        </div>
+      </div>
+    </div>`;
+  cont.appendChild(sec);
+  const holder=sec.querySelector(".scene");
+  const svg=SC[e.esc](T);
+  holder.insertBefore(svg,holder.firstChild);
+  fitScene(svg);
+});
+
+document.getElementById("catalogo").innerHTML=CAT.map(c=>
+  `<article><span class="nn">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p>
+   <div class="pr">${c[3]}${c[4]?`<br><span>${c[4]}</span>`:""}</div></article>`).join("");
+document.getElementById("catalogo").insertAdjacentHTML("afterend",
+  `<p class="iva">Todos los precios son más IVA. <b>DH</b>: área de Distribución Horizontal de Ragasa.</p>`);
+
+/* ================= INTERACCIÓN ================= */
+document.querySelectorAll(".btn-det").forEach(b=>{
+  const panel=document.getElementById(b.getAttribute("aria-controls"));
+  b.addEventListener("click",()=>{
+    const open=b.getAttribute("aria-expanded")==="true";
+    b.setAttribute("aria-expanded",String(!open));
+    panel.classList.toggle("open",!open);
+  });
+});
+
+const lb=document.getElementById("lb"), lbImg=lb.querySelector("img");
+document.querySelectorAll(".ev-g img").forEach(im=>{
+  im.addEventListener("click",()=>{ lbImg.src=im.src; lbImg.alt=im.alt; lb.classList.add("on"); });
+});
+lb.addEventListener("click",()=>lb.classList.remove("on"));
+addEventListener("keydown",e=>{ if(e.key==="Escape") lb.classList.remove("on"); });
+
+/* ---- descarga del One Page ---- */
+const btnPdf=document.getElementById("btnPdf"), pdfNote=document.getElementById("pdfNote");
+const PDF_NAME="Proceso-Operativo-EZ-Work-Ragasa.pdf";
+let pdfBlob=null, dlCap=null;
+fetch("one-page-ragasa-ezwork.pdf").then(r=>r.ok?r.blob():null).then(b=>{pdfBlob=b;}).catch(()=>{});
+(async()=>{ try{ dlCap = window.claude && await claude.use("downloads"); }catch(e){ dlCap=null; } })();
+
+btnPdf.addEventListener("click", async ()=>{
+  try{
+    if(!pdfBlob){ const r=await fetch("one-page-ragasa-ezwork.pdf"); pdfBlob=await r.blob(); }
+    const d = dlCap || (window.claude ? await claude.use("downloads") : null);
+    if(d){ await d.save({filename:PDF_NAME, data:pdfBlob}); }
+    else{
+      const u=URL.createObjectURL(pdfBlob), a=document.createElement("a");
+      a.href=u; a.download=PDF_NAME; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),4000);
+    }
+  }catch(err){
+    pdfNote.textContent = (err && err.code==="declined")
+      ? "Descarga cancelada." : "No se pudo descargar aquí. Abra la página en el navegador.";
+    setTimeout(()=>{pdfNote.textContent="";},5000);
+  }
+});
+
+/* ================= PROGRESO Y ETAPA ================= */
+const progBar=document.getElementById("progBar"), nowEl=document.getElementById("stepNow");
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  progBar.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";
+}
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting) nowEl.textContent=e.target.dataset.step; });
+  },{threshold:.4});
+  document.querySelectorAll(".etapa").forEach(s=>io.observe(s));
+}
+</script>
+
+<!-- Entradas al hacer scroll: si no carga, la página funciona igual -->
+<script type="module">
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ try{
+  const { animate, inView, stagger, hover } =
+    await import("https://cdn.jsdelivr.net/npm/motion@14.2.0/+esm");
+  animate(".hero .kick, .hero h1, .hero p, .hero-sc",
+    {opacity:[0,1],y:[18,0]},{duration:.7,delay:stagger(.09),ease:[.16,1,.3,1]});
+  document.querySelectorAll(".etapa").forEach(sec=>{
+    inView(sec,()=>{
+      animate(sec.querySelectorAll(".e-num,.e-chip,h2,.sub"),
+        {opacity:[0,1],x:[-14,0]},{duration:.55,delay:stagger(.06),ease:"easeOut"});
+      animate(sec.querySelectorAll(".scene,.btn-det,.ev"),
+        {opacity:[0,1],y:[26,0]},{duration:.65,delay:stagger(.08),ease:[.16,1,.3,1]});
+    },{amount:.22});
+  });
+  hover(".cat article",el=>{ animate(el,{y:-5},{duration:.25}); return()=>animate(el,{y:0},{duration:.25}); });
+  hover(".btn-pdf",el=>{ animate(el,{scale:1.03},{type:"spring",stiffness:380}); return()=>animate(el,{scale:1}); });
+ }catch(e){}
+}
+</script>
+</body>
+</html>
